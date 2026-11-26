@@ -6,6 +6,7 @@ import {
   BASE_OPEN_GRAPH,
   GAME_JSON_LD,
   SITE_DESCRIPTION,
+  SITE_NAME,
   SITE_TITLE,
   SITE_URL,
   THEME_COLOR,
@@ -27,6 +28,8 @@ const typedFont = Special_Elite({ weight: "400", subsets: ["latin"], variable: "
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_TITLE, template: TITLE_TEMPLATE },
+  // <meta name="application-name">: one more place that names the site, beside og:site_name and the WebSite JSON-LD
+  applicationName: SITE_NAME,
   description: SITE_DESCRIPTION,
   // The name under the icon when saved to an iPhone home screen (app/manifest.ts does the rest)
   appleWebApp: { title: "RBMK", statusBarStyle: "black" },

@@ -184,6 +184,9 @@ function EndCamera({ kind, timestamp, reduced }: { kind: EndingKind; timestamp: 
               {picture}
               <MeltdownCracks />
             </div>
+          ) : kind === "explosion" ? (
+            // The blast shakes the camera, not the monitor: the picture moves inside the fixed screen (owner, 2026-11-26)
+            <div className="cr-cam-shake absolute inset-0">{picture}</div>
           ) : (
             picture
           )}
@@ -300,7 +303,7 @@ export default function EndScreen({ kind, gameState, title, message, lead, repor
       {disaster && <RisingParticles kind={kind === "explosion" ? "embers" : "fallout"} start={kind === "explosion" ? "burst" : "drifting"} />}
       {kind === "explosion" && <div className="ws5-flash pointer-events-none fixed inset-0 z-50 bg-white" aria-hidden="true" />}
 
-      <div className={`relative z-10 max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-6 ${kind === "explosion" ? "cr-shake" : ""}`}>
+      <div className="relative z-10 max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-6">
         <EndCamera kind={kind} timestamp={timestamp} reduced={reduced} />
 
         <h1
